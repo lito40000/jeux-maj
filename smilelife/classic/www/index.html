@@ -1006,6 +1006,9 @@ body:not(.table)::before,body:not(.table)::after{pointer-events:none}
 .cd.f-metier .art.oart{width:64%!important;top:27%!important}
 .cd.big.f-metier:has(.oart) .bills{bottom:auto!important;top:84px!important;transform:translateX(-50%) scale(.8)}
 .cd.big.f-metier .art.oart{width:56%!important}
+/* v31 : extension Trash */
+.age16{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#d6246e;color:#fff;font-size:10px;font-weight:900;line-height:16px;vertical-align:middle}
+.pack.pk-trash,.shv-pack.pk-trash{border-color:#d6246e}
 
 </style>
 </head>
@@ -1145,11 +1148,56 @@ const EXTC={
   m_pillage:{n:'Pillage',c:'malus',ic:'🏴‍☠️',pack:'apo',d:'Vole le dernier salaire du joueur'},
   m_radiation:{n:'Radiations',c:'malus',ic:'☢️',pack:'apo',d:'Perd son dernier animal ou sa dernière créature'},
   d_heros:{n:'Héros',c:'distinction',s:4,ic:'🦸',pack:'apo',d:"Héros de l'apocalypse : survivaliste, virologue ou chef de clan"},
+  /* Trash (extension officielle, 16+) */
+  j_porno:J('Acteur porno','🎬',0,1,{pack:'trash',interim:1,pw:'Peut poser la carte Sextape'}),
+  j_bourreau:J('Bourreau','🪓',0,1,{pack:'trash',interim:1,pw:"En arrivant : supprime un enfant ou un animal posé d'un joueur"}),
+  j_dealer:J('Dealer','🧢',0,2,{pack:'trash',pw:'Pose ses drogues sans les payer'}),
+  j_proxo:J('Proxénète','🕶️',0,3,{pack:'trash',pw:'Vous êtes infréquentable · maison close à moitié prix'}),
+  j_pretre:J('Prêtre','✝️',3,1,{pack:'trash',pw:'Pas de mariage mais des enfants (même stérile)'}),
+  f_cimet:{n:'Flirt au cimetière',c:'flirt',s:1,ic:'🪦',loc:'cimet',kid:0,pack:'trash',d:''},
+  f_eglise:{n:"Flirt à l'église",c:'flirt',s:1,ic:'⛪',loc:'eglise',kid:0,pack:'trash',d:''},
+  f_toilet:{n:'Flirt aux toilettes',c:'flirt',s:1,ic:'🚻',loc:'toilet',kid:1,pack:'trash',d:'Permet un enfant avant le mariage'},
+  mforce:{n:'Mariage forcé',c:'mariage',s:3,ic:'💒',pack:'trash',d:'Posable même sans flirt'},
+  e_adolf:{n:'Adolf',c:'enfant',s:2,ic:'👶',pack:'trash'},e_oussama:{n:'Oussama',c:'enfant',s:2,ic:'👶',pack:'trash'},
+  as_1:{n:'Argent sale 1',c:'salaire',v:1,s:1,ic:'💸',dirty:1,pack:'trash',d:'Posable sans condition, non imposable'},
+  as_2:{n:'Argent sale 2',c:'salaire',v:2,s:1,ic:'💸',dirty:1,pack:'trash',d:'Posable sans condition, non imposable'},
+  as_3:{n:'Argent sale 3',c:'salaire',v:3,s:1,ic:'💸',dirty:1,pack:'trash',d:'Posable sans condition, non imposable'},
+  as_4:{n:'Argent sale 4',c:'salaire',v:4,s:1,ic:'💸',dirty:1,pack:'trash',d:'Posable sans condition, non imposable'},
+  d_cannabis:{n:'Cannabis',c:'achat',cost:1,s:1,ic:'🌿',drug:'can',pack:'trash'},
+  d_coke:{n:'Cocaïne',c:'achat',cost:2,s:1,ic:'❄️',drug:'coke',pack:'trash',d:'Bonus addictif : 2 rails +2 smiles, 3 rails +3 · overdose possible'},
+  d_hero:{n:'Héroïne',c:'achat',cost:2,s:1,ic:'💉',drug:'hero',pack:'trash',d:'Bonus addictif : 2 doses +2 smiles, 3 doses +3 · overdose possible'},
+  l_maisonclose:{n:'Maison close',c:'achat',cost:10,s:1,ic:'🏩',pack:'trash',d:'Flirts sans condition ni limite (même marié·e) · moitié prix pour le proxénète, gratuite pour l\'architecte'},
+  v_tourisme:{n:'Tourisme sexuel',c:'voyage',cost:3,s:2,ic:'🧳',pack:'trash'},
+  m_amput:{n:'Amputation',c:'malus',ic:'🪚',pack:'trash',d:'Effet permanent : ne peut plus piocher dans la défausse'},
+  m_exhib:{n:'Exhibition',c:'malus',ic:'🧥',pack:'trash',d:'Effet permanent : montre chaque carte piochée aux autres'},
+  m_finprec:{n:'Fin précoce',c:'malus',ic:'⚰️',pack:'trash',d:'Perd son dernier enfant (placé hors du jeu)'},
+  m_hemo:{n:'Hémorragie',c:'malus',ic:'🩸',pack:'trash',d:"Joue sans piocher jusqu'à finir sa main"},
+  m_herpes:{n:'Herpès génital',c:'malus',ic:'🦠',pack:'trash',d:'Défausse son dernier flirt (et tout flirt identique)'},
+  m_mine:{n:'Mine antipersonnel',c:'malus',ic:'💣',pack:'trash',d:'Celui qui la pioche jette sa main et la refait'},
+  m_overdose:{n:'Overdose',c:'malus',ic:'🥴',pack:'trash',d:'Passe autant de tours que de drogues dures posées'},
+  m_vaudou:{n:'Poupée vaudou',c:'malus',ic:'🪆',pack:'trash',d:'Subit tous les malus de la main de chacun (lui inclus)'},
+  m_otage:{n:"Prise d'otage",c:'malus',ic:'🔫',pack:'trash',d:'Passe 3 tours sauf si un joueur a de quoi payer la rançon'},
+  m_steril:{n:'Stérilité',c:'malus',ic:'🚫',pack:'trash',d:"Effet permanent : ne peut plus avoir d'enfants"},
+  sp_capote:{n:'Capote trouée',c:'special',ic:'🎈',keep:1,pack:'trash',d:'Effet permanent : un enfant possible à chaque dernier flirt'},
+  sp_echang:{n:'Échangisme',c:'special',ic:'🔀',pack:'trash',d:'Regarde la main de chacun pour échanger, ou non, ta main'},
+  sp_exhum:{n:'Exhumation',c:'special',ic:'⛏️',pack:'trash',d:'Récupère un enfant ou un animal hors du jeu et pose-le sans condition'},
+  sp_kidnap:{n:"Kid'napping",c:'special',ic:'🧸',tgt:1,pack:'trash',d:"Prends l'enfant posé d'un joueur pour le poser sans condition"},
+  sp_partouze:{n:'Partouze',c:'special',ic:'🛏️',pack:'trash',d:'Pose tous les flirts de ta main et de la main des autres'},
+  sp_polyg:{n:'Polygamie',c:'special',ic:'👰',keep:1,pack:'trash',d:'Effet permanent : tu peux cumuler deux mariages'},
+  sp_promo:{n:'Promotion canapé',c:'special',ic:'🛋️',keep:1,pack:'trash',d:'Ton métier actuel monte d\'un niveau de salaire'},
+  sp_sado:{n:'Sado maso',c:'special',ic:'⛓️',keep:1,pack:'trash',d:'Bonus de 3 smiles si tu as le plus de malus à la fin'},
+  sp_trafic:{n:"Trafic d'organes",c:'special',ic:'🩺',pack:'trash',d:'Chacun prend une carte dans la main de son voisin'},
+  sp_zoo:{n:'Zoophilie',c:'special',ic:'🐖',keep:1,pack:'trash',d:'Effet permanent : chaque animal posé vaut double'},
+  sp_chasse:{n:'Chasse ouverte',c:'special',ic:'🎯',pack:'trash',d:"Tous les animaux posés sont tirés au sort : ceux sortis avant la carte chasse disparaissent"},
+  sp_extcap:{n:'Extorsion capitaliste',c:'special',ic:'🤑',pack:'trash',d:'Chacun pose les salaires de sa main : le plus riche remporte tout'},
+  sp_extcom:{n:'Extorsion communiste',c:'special',ic:'☭',pack:'trash',d:'Tous les salaires posés sont mélangés et redistribués en commençant par toi'},
+  sp_roulette:{n:'Roulette russe',c:'special',ic:'🔫',pack:'trash',d:"Chacun tire une carte de ta main : celui qui tire la roulette te donne une carte et joue avec une carte de moins"},
+  sp_sextape:{n:'Sextape',c:'special',ic:'📼',s:1,pack:'trash',d:"Reste dans ta main toute la partie, sauf pour l'acteur porno qui peut la poser"},
 };
 Object.assign(CARDS,EXTC);
 CARDS.m_attentat.global=1;CARDS.sp_troc.tgt=1;CARDS.sp_heritage.money=1;
-const PACKS={luxe:{n:'Vie de rêve',ic:'💎',d:'Acquisitions de luxe, stars et krachs boursiers'},fant:{n:'Monde magique',ic:'🧙',d:'Créatures, sortilèges et malédictions'},apo:{n:'Survie',ic:'🧟',d:'Zombies, bunkers et épidémies'}};
-const EXTDECK={l_montre:2,l_voiture:2,m_krach:2,m_fisc:2,c_gnome:2,f_foret:2,m_maledic:2,m_crapaud:2,l_conserves:2,m_zombie:2,m_pillage:2};
+const PACKS={trash:{n:'Trash',ic:'🔞',d:'Extension officielle pour public averti',adult:1},luxe:{n:'Vie de rêve',ic:'💎',d:'Acquisitions de luxe, stars et krachs boursiers'},fant:{n:'Monde magique',ic:'🧙',d:'Créatures, sortilèges et malédictions'},apo:{n:'Survie',ic:'🧟',d:'Zombies, bunkers et épidémies'}};
+const EXTDECK={f_cimet:2,f_eglise:2,f_toilet:2,mforce:2,as_2:2,d_cannabis:2,d_coke:3,d_hero:3,l_montre:2,l_voiture:2,m_krach:2,m_fisc:2,c_gnome:2,f_foret:2,m_maledic:2,m_crapaud:2,l_conserves:2,m_zombie:2,m_pillage:2};
 function packDeck(packs){const d=Object.assign({},DECK);(packs||[]).forEach(pk=>{for(const k in EXTC)if(EXTC[k].pack===pk)d[k]=EXTDECK[k]||1});return d}
 const SICK_IMMUNE=['j_medecin','j_chir','j_pharma','j_vampire'];
 
@@ -1162,9 +1210,10 @@ function newGame(players,opts){
   const out=opts.short?deck.splice(0,80):[];
   const ps=players.map(p=>Object.assign({},p,{hand:deck.splice(-5),life:[],skip:0,received:[]}));
   let first=0,best=-1;ps.forEach((p,i)=>{const s=p.hand.reduce((a,t)=>a+(CARDS[t].s||0),0);if(s>best){best=s;first=i}});
-  return {status:'playing',packs:opts.packs||[],players:ps,pids:ps.map(p=>p.id||''),deck,discard:[],used:[],removed:[],out,turn:first,phase:'draw',
+  const G={status:'playing',packs:opts.packs||[],players:ps,pids:ps.map(p=>p.id||''),deck,discard:[],used:[],removed:[],out,turn:first,phase:'draw',
     nid:1,lastDiscarder:-1,casino:null,pending:null,bonus:0,extra:false,mustPlay:false,
     log:[{m:'La partie commence !'},{i:first,m:'commence (le plus de smiles en main)'}],updated:Date.now()};
+  ps.forEach((_,i)=>mineCheck(G,i));return G;
 }
 /* ---- helpers ---- */
 const jobItem=p=>p.life.find(x=>cat(x.t)==='metier');
@@ -1172,23 +1221,32 @@ const jobT=p=>{const j=jobItem(p);return j?j.t:null};
 const jobC=p=>{const t=jobT(p);return t?CARDS[t]:null};
 const studyCards=p=>p.life.filter(x=>cat(x.t)==='etude').length;
 const studyLv=p=>p.life.reduce((s,x)=>s+(cat(x.t)==='etude'?CARDS[x.t].lv:0),0);
-const married=p=>p.life.some(x=>x.t==='mariage');
+const married=p=>p.life.some(x=>cat(x.t)==='mariage');
+const hasL=(p,t)=>p.life.some(x=>x.t===t);
+const HARD=t=>CARDS[t].drug==='coke'||CARDS[t].drug==='hero';
 const adult=p=>p.life.some(x=>x.t==='adultere');
 const flirtItems=p=>p.life.filter(x=>cat(x.t)==='flirt');
+const flirtCount=p=>p.life.filter(x=>cat(x.t)==='flirt'&&!x.prot).length;
 const lastFlirt=p=>{const f=flirtItems(p);return f[f.length-1]};
+const OUTLAW=['j_bandit','j_gourou','j_proxo','j_dealer'];
 const policeOnTable=st=>st.players.some(q=>jobT(q)==='j_police');
 const militOnTable=st=>st.players.some(q=>jobT(q)==='j_milit');
-function salaryCap(p){const j=jobItem(p);if(!j)return 0;const c=CARDS[j.t];if(c.gp&&p.life.some(x=>x.t==='d_gp'&&x.job===j.id))return 4;return c.cap}
+function salaryCap(p){const j=jobItem(p);if(!j)return 0;const c=CARDS[j.t];let k=c.cap;if(c.gp&&p.life.some(x=>x.t==='d_gp'&&x.job===j.id))k=4;if(p.life.some(x=>x.t==='sp_promo'&&x.job===j.id))k=Math.min(4,k+1);return k}
 const moneyItems=p=>p.life.filter(x=>(cat(x.t)==='salaire'||CARDS[x.t].money)&&!x.spent);
 const itemVal=x=>CARDS[x.t].v;
 const money=p=>moneyItems(p).reduce((s,x)=>s+itemVal(x),0);
-const handSize=p=>jobT(p)==='j_cherch'?6:5;
+const handSize=p=>Math.max(1,(jobT(p)==='j_cherch'?6:5)-(p.minus||0));
 function price(p,t){const c=CARDS[t],j=jobT(p);
   if(c.c==='voyage')return j==='j_pilote'?0:c.cost;
+  if(c.drug&&j==='j_dealer')return 0;
+  if(t==='l_maisonclose')return j==='j_archi'?0:j==='j_proxo'?Math.ceil(c.cost/2):c.cost;
   if(c.c==='achat')return c.cost;
   if(c.c==='maison')return j==='j_archi'?0:(married(p)?Math.ceil(c.cost/2):c.cost);
   return 0}
-function score(st,i){const p=st.players[i];let s=p.life.reduce((a,x)=>a+(CARDS[x.t].s||0),0);if(st.casino&&st.casino.owner===i&&st.casino.second==null)s+=1;return s}
+function bonusTrash(st,p){let b=0;['coke','hero'].forEach(d=>{const n=p.life.filter(x=>CARDS[x.t].drug===d).length;if(n>=3)b+=3;else if(n===2)b+=2});
+  if(hasL(p,'sp_zoo'))b+=p.life.reduce((a,x)=>a+(cat(x.t)==='animal'?CARDS[x.t].s||0:0),0);
+  if(st&&hasL(p,'sp_sado')){const mx=Math.max(...st.players.map(q=>q.received.length));if(p.received.length&&p.received.length===mx)b+=3}return b}
+function score(st,i){const p=st.players[i];let s=p.life.reduce((a,x)=>a+(CARDS[x.t].s||0),0)+bonusTrash(st,p);if(st.casino&&st.casino.owner===i&&st.casino.second==null)s+=1;return s}
 const smiles=p=>p.life.reduce((a,x)=>a+(CARDS[x.t].s||0),0);
 function stealTarget(st,me,t){
   const loc=CARDS[t].loc;
@@ -1204,20 +1262,23 @@ function canOwn(st,me,t){
     case 'metier':
       if(t==='j_gprof'){if(!(j&&j.prof))return 'Il faut déjà être prof';return null}
       if(j)return 'Tu as déjà un métier';
-      if((t==='j_bandit'||t==='j_gourou')&&policeOnTable(st))return 'Un policier est en jeu';
+      if(OUTLAW.includes(t)&&policeOnTable(st))return 'Un policier est en jeu';
       if(!p.piston&&studyLv(p)<c.req)return `Il faut ${c.req} niveau${c.req>1?'x':''} d'études (tu as ${studyLv(p)})`;
       return null;
     case 'salaire':
+      if(c.dirty)return null;
       if(!j)return 'Il faut un métier';
       if(c.v>salaryCap(p))return `Ton métier plafonne aux salaires ${salaryCap(p)}`;return null;
     case 'flirt':{
+      if(hasL(p,'l_maisonclose'))return null;
       if(married(p)&&!adult(p))return 'Tu es marié·e (il faut un adultère)';
       const steal=stealTarget(st,me,t)>=0;
-      if(!married(p)&&!(jt&&CARDS[jt].flirtFree)){const n=flirtItems(p).length;if(n>=6||(n>=5&&!steal))return '5 flirts maximum'}
+      if(!married(p)&&!(jt&&CARDS[jt].flirtFree)){const n=flirtCount(p);if(n>=6||(n>=5&&!steal))return '5 flirts maximum'}
       return null}
-    case 'mariage':if(married(p))return 'Déjà marié·e';if(!flirtItems(p).length&&jt!=='j_joail')return 'Il faut au moins un flirt';return null;
+    case 'mariage':{if(jt==='j_pretre')return 'Un prêtre ne peut pas se marier';const nm=p.life.filter(x=>cat(x.t)==='mariage').length;if(nm>=(hasL(p,'sp_polyg')?2:1))return 'Déjà marié·e';if(t!=='mforce'&&!flirtItems(p).length&&jt!=='j_joail')return 'Il faut au moins un flirt';return null}
     case 'adultere':if(!married(p))return 'Il faut être marié·e';if(adult(p))return 'Déjà en adultère';return null;
-    case 'enfant':{if(married(p))return null;const f=lastFlirt(p);if(f&&CARDS[f.t].kid)return null;return "Il faut être marié·e (ou un dernier flirt à l'hôtel/au camping)"}
+    case 'enfant':{if(jt==='j_pretre')return null;if(p.steril)return "Stérilité : plus d'enfants possibles";if(married(p))return null;const f=lastFlirt(p);if(f&&CARDS[f.t].kid)return null;
+      if(f&&hasL(p,'sp_capote')&&!p.life.some(x=>cat(x.t)==='enfant'&&x.fl===f.id))return null;return "Il faut être marié·e (ou un dernier flirt à l'hôtel/au camping)"}
     case 'animal':case 'creature':return null;
     case 'voyage':case 'maison':case 'achat':{const pr=price(p,t);if(money(p)<pr)return `Il faut ${pr} en salaires (tu as ${money(p)})`;return null}
     case 'distinction':
@@ -1243,11 +1304,20 @@ function malusOk(st,ti,t){
     case 'm_pillage':return jt!=='j_survi'&&jt!=='j_chef'&&q.life.some(x=>cat(x.t)==='salaire'&&!x.spent);
     case 'm_radiation':return jt!=='j_survi'&&q.life.some(x=>cat(x.t)==='animal'||cat(x.t)==='creature');
     case 'm_divorce':return married(q)&&jt!=='j_avocat';
-    case 'm_impot':return !!jt&&jt!=='j_bandit'&&q.life.some(x=>cat(x.t)==='salaire'&&!x.spent);
+    case 'm_impot':return !!jt&&jt!=='j_bandit'&&q.life.some(x=>cat(x.t)==='salaire'&&!x.spent&&!CARDS[x.t].dirty);
     case 'm_licen':return !!jt&&!CARDS[jt].fonct&&jt!=='j_bandit';
     case 'm_maladie':return !SICK_IMMUNE.includes(jt);
     case 'm_redoubl':return !jt&&q.life.some(x=>cat(x.t)==='etude'&&!x.keep);
     case 'm_prison':return jt==='j_bandit';
+    case 'm_amput':return !q.amput;
+    case 'm_exhib':return !q.exhib;
+    case 'm_finprec':return q.life.some(x=>cat(x.t)==='enfant');
+    case 'm_hemo':return !q.hemo;
+    case 'm_herpes':return flirtItems(q).length>0;
+    case 'm_overdose':return q.life.some(x=>HARD(x.t));
+    case 'm_vaudou':return true;
+    case 'm_otage':return true;
+    case 'm_steril':return !q.steril;
   }
   return false;
 }
@@ -1258,15 +1328,25 @@ function specialOk(st,me,t){
   if(t==='sp_chance'&&!st.deck.length)return 'La pioche est vide';
   if(t==='sp_etoile'&&!st.discard.length)return 'La défausse est vide';
   if(CARDS[t].draw2&&!st.deck.length)return 'La pioche est vide';
+  if(t==='sp_sextape')return jobT(p)==='j_porno'?null:"Seul l'acteur porno peut poser la sextape";
+  if(t==='sp_promo'&&!jobT(p))return 'Il faut un métier';
+  if(t==='sp_promo'&&p.life.some(x=>x.t==='sp_promo'&&x.job===jobItem(p).id))return 'Déjà promu·e dans ce métier';
+  if(CARDS[t].keep&&t!=='sp_promo'&&hasL(p,t))return 'Déjà posée';
+  if(t==='sp_kidnap'&&!st.players.some((q,i)=>i!==me&&q.life.some(x=>cat(x.t)==='enfant')))return "Personne n'a d'enfant";
+  if(t==='sp_exhum'&&!exhumList(st).length)return "Aucun enfant ni animal hors du jeu";
+  if(t==='sp_chasse'&&!st.players.some(q=>q.life.some(x=>cat(x.t)==='animal')))return "Aucun animal en jeu";
+  if(t==='sp_extcom'&&!st.players.some(q=>q.life.some(x=>cat(x.t)==='salaire'&&!x.spent)))return 'Aucun salaire posé';
   if(t==='sp_potion'&&p.shield)return 'Tu es déjà protégé·e';
   if(t==='sp_sort'&&!st.players.some((q,i)=>i!==me&&sortOk(q)))return "Personne n'a d'animal ni de créature";
   if(t==='sp_vengeance'){if(!p.received.length)return "Tu n'as subi aucun malus";if(!p.received.some(m=>st.players.some((_,i)=>i!==me&&malusOk(st,i,m))))return 'Aucun joueur ne peut recevoir tes malus';}
   return null;
 }
+const exhumList=st=>st.removed.map((t,k)=>({t,k})).filter(o=>['enfant','animal'].includes(cat(o.t)));
 const sortOk=q=>q.life.some(x=>cat(x.t)==='animal'||cat(x.t)==='creature');
 const epiVictims=(st,me)=>st.players.some(q=>jobT(q)==='j_viro')?[]:st.players.map((q,i)=>i).filter(i=>i!==me&&!['j_survi',...SICK_IMMUNE].includes(jobT(st.players[i])));
 function playable(st,me,t){
   const c=cat(t);
+  if(t==='m_mine')return false;
   if(c==='malus'){if(t==='m_attentat')return !militOnTable(st);if(t==='m_epidemie')return epiVictims(st,me).length>0;return st.players.some((_,i)=>i!==me&&malusOk(st,i,t))}
   if(c==='special')return !specialOk(st,me,t);
   if(c==='salaire'&&st.casino&&st.casino.owner!==me&&st.casino.second==null)return true;
@@ -1301,22 +1381,58 @@ function applyMalus(st,ti,t,from){
   if(t==='m_pillage'){const it=removeItem(st,q,x=>cat(x.t)==='salaire'&&!x.spent,[]);if(it)st.players[from].life.push(it)}
   if(t==='m_accident'||t==='m_maladie'||t==='m_burnout')q.skip=(q.skip||0)+1;
   if(t==='m_divorce'){
-    if(adult(q)){removeItem(st,q,x=>x.t==='adultere');removeItem(st,q,x=>x.t==='mariage');while(removeItem(st,q,x=>cat(x.t)==='enfant'));}
-    else removeItem(st,q,x=>x.t==='mariage');
+    if(adult(q)){removeItem(st,q,x=>x.t==='adultere');removeItem(st,q,x=>cat(x.t)==='mariage');while(removeItem(st,q,x=>cat(x.t)==='enfant'));}
+    else removeItem(st,q,x=>cat(x.t)==='mariage');
   }
-  if(t==='m_impot')removeItem(st,q,x=>cat(x.t)==='salaire'&&!x.spent);
+  if(t==='m_impot')removeItem(st,q,x=>cat(x.t)==='salaire'&&!x.spent&&!CARDS[x.t].dirty);
   if(t==='m_licen')loseJob(st,q);
   if(t==='m_redoubl')removeItem(st,q,x=>cat(x.t)==='etude'&&!x.keep);
   if(t==='m_prison'){loseJob(st,q);q.skip=(q.skip||0)+3}
+  let sk0=0;
+  if(t==='m_amput')q.amput=1;
+  if(t==='m_exhib')q.exhib=1;
+  if(t==='m_steril')q.steril=1;
+  if(t==='m_hemo')q.hemo=1;
+  if(t==='m_finprec')removeItem(st,q,x=>cat(x.t)==='enfant',st.removed);
+  if(t==='m_herpes'){const f=removeItem(st,q,x=>cat(x.t)==='flirt');if(f){const loc=CARDS[f.t].loc;st.players.forEach(o=>{while(removeItem(st,o,x=>cat(x.t)==='flirt'&&CARDS[x.t].loc===loc));})}}
+  if(t==='m_overdose'){sk0=q.life.filter(x=>HARD(x.t)).length;q.skip=(q.skip||0)+sk0}
+  if(t==='m_otage'){
+    const others=st.players.map((_,i)=>i).filter(i=>i!==ti&&i!==from);
+    if(!others.length){otage(st,ti,from,ti)}
+    else if(st.players[from].bot||others.length===1){let b=others[0],bv=-1;others.forEach(i=>{const v=st.players[i].hand.filter(x=>cat(x)==='salaire').reduce((a,x)=>a+CARDS[x].v,0);if(v>bv){bv=v;b=i}});otage(st,ti,from,b)}
+    else st.pending={type:'opts',what:'otage',ti,title:"🔫 Qui paie la rançon ? (tu prends les salaires de sa main)",opts:others.map(i=>({l:'@'+i,i}))};
+  }
+  if(t==='m_vaudou'){
+    q.received.push(t);log(st,{i:from,j:ti,m:`inflige 🪆 une poupée vaudou à @`});
+    const n=st.players.length;
+    for(let d=0;d<n;d++){const k=(from+d)%n,o=st.players[k];const before=o.hand.length;
+      for(let h=o.hand.length-1;h>=0;h--){const m=o.hand[h];if(cat(m)!=='malus'||CARDS[m].global||m==='m_vaudou'||m==='m_mine')continue;if(!malusOk(st,ti,m))continue;o.hand.splice(h,1);applyMalus(st,ti,m,k)}
+      while(o.hand.length<before&&st.deck.length&&k!==from)o.hand.push(st.deck.pop())}
+    return}
   q.received.push(t);
-  const sk={m_accident:1,m_maladie:1,m_burnout:1,m_prison:3,m_maledic:2}[t];
+  const sk={m_accident:1,m_maladie:1,m_burnout:1,m_prison:3,m_maledic:2}[t]||sk0||(t==='m_otage'&&q.otageSk)||0;
   (q.active=q.active||[]).push(sk?{t,n:sk}:{t,once:1});
   log(st,{i:from,j:ti,m:`inflige ${CARDS[t].ic} ${CARDS[t].n} à @`});
 }
+function otage(st,ti,from,payer){
+  const q=st.players[ti],P=st.players[payer];let v=0;
+  for(let h=P.hand.length-1;h>=0;h--)if(cat(P.hand[h])==='salaire'){const t=P.hand.splice(h,1)[0];v+=CARDS[t].v;addLife(st,st.players[from],t)}
+  const before=P.hand.length;
+  const sk=v>=5?0:v>=3?1:v>=1?2:3;q.skip=(q.skip||0)+sk;q.otageSk=sk;
+  log(st,{i:payer,j:ti,m:v?`paie une rançon de ${v} : @ passe ${sk} tour${sk>1?'s':''}`:`n'a rien pour payer : @ passe 3 tours`});
+  while(P.hand.length<handSize(P)&&st.deck.length&&payer!==st.turn)P.hand.push(st.deck.pop());
+}
+function mineCheck(st,i){
+  const p=st.players[i];let g=0;
+  while(p.hand.includes('m_mine')&&g++<4){const n=p.hand.length;st.discard.push(...p.hand);p.hand=[];
+    for(let k=0;k<n&&st.deck.length;k++)p.hand.push(st.deck.pop());log(st,{i,m:'pioche 💣 une mine antipersonnel : sa main saute et il la refait'})}
+}
+function drawTo(st,i,n){const p=st.players[i];while(p.hand.length<n&&st.deck.length)p.hand.push(st.deck.pop());mineCheck(st,i)}
 function onJob(st,me,t){
   const p=st.players[me];
   if(t==='j_bandit')p.wasBandit=true;
-  if(t==='j_police')st.players.forEach((q,i)=>{const jt=jobT(q);if(i!==me&&(jt==='j_bandit'||jt==='j_gourou')){loseJob(st,q);log(st,{i,m:`perd son métier de ${CARDS[jt].n} (policier en jeu)`})}});
+  if(t==='j_bourreau'){const o=[];st.players.forEach((q,i)=>{if(i===me)return;['enfant','animal'].forEach(k=>{const it=[...q.life].reverse().find(x=>cat(x.t)===k);if(it)o.push({l:`${CARDS[it.t].n} de @${i}`,i,id:it.id})})});if(o.length)st.pending={type:'opts',what:'bourreau',title:'🪓 Bourreau : qui supprimer ?',opts:o}}
+  if(t==='j_police')st.players.forEach((q,i)=>{const jt=jobT(q);if(i!==me&&OUTLAW.includes(jt)){loseJob(st,q);log(st,{i,m:`perd son métier de ${CARDS[jt].n} (policier en jeu)`})}});
   if(t==='j_cherch'&&st.deck.length)p.hand.push(st.deck.pop());
   if((t==='j_astro'||t==='j_magicien')&&st.discard.length)st.pending={type:'pickDiscard'};
   if(t==='j_trader')for(let k=0;k<2&&st.deck.length;k++)p.hand.push(st.deck.pop());
@@ -1344,9 +1460,10 @@ function act(st,a){
       if(!st.discard.length)return 'Défausse vide';
       const t=st.discard[st.discard.length-1];
       if(st.lastDiscarder===me)return "Tu ne peux pas reprendre ta propre défausse";
+      if(p.amput)return 'Amputation : tu ne peux plus piocher dans la défausse';
       st.discard.pop();
       if(!playable(st,me,t)){st.discard.push(t);return 'Tu dois pouvoir jouer cette carte tout de suite'}p.hand.push(t);st.mustPlay=true;log(st,{i:me,m:`prend ${CARDS[t].ic} ${CARDS[t].n} dans la défausse`});
-    }else{if(!st.deck.length)return 'Pioche vide';p.hand.push(st.deck.pop());log(st,{i:me,m:'pioche une carte'})}
+    }else{if(!st.deck.length){st.status='ended';log(st,{m:'La pioche est vide : fin de la partie !'});return null}const d=st.deck.pop();p.hand.push(d);log(st,{i:me,m:p.exhib?`pioche ${CARDS[d].ic} ${CARDS[d].n} (exhibition)`:'pioche une carte'});mineCheck(st,me)}
     st.phase='play';return null;
   }
   if(a.type==='resign'){
@@ -1359,10 +1476,10 @@ function act(st,a){
   if(a.type==='vdivorce'){
     if(st.phase!=='draw')return 'Divorce possible seulement au début du tour';
     if(!married(p))return "Tu n'es pas marié·e";
-    removeItem(st,p,x=>x.t==='adultere');removeItem(st,p,x=>x.t==='mariage');
+    removeItem(st,p,x=>x.t==='adultere');while(removeItem(st,p,x=>cat(x.t)==='mariage'));
     log(st,{i:me,m:'divorce'});endTurn(st);return null;
   }
-  if(a.type==='endTurn'){if(st.phase!=='play'||!st.extra||st.pending)return "Tu ne peux pas finir ton tour maintenant";endTurn(st);return null}
+  if(a.type==='endTurn'){if(st.phase!=='play'||(!st.extra&&p.hand.length)||st.pending)return "Tu ne peux pas finir ton tour maintenant";endTurn(st);return null}
   if(a.type==='resolve')return resolve(st,a);
   if(st.phase!=='play')return "Pioche d'abord";
   if(st.pending)return "Termine d'abord l'action en cours";
@@ -1375,6 +1492,8 @@ function act(st,a){
     p.hand.splice(h,1);st.mustPlay=false;
     let extra;
     if(c.c==='etude'&&jobT(p))extra={keep:1};
+    if(c.c==='enfant'&&!married(p)){const f=lastFlirt(p);if(f)extra={fl:f.id}}
+    if(t==='sp_sextape'){}
     if(c.c==='flirt'){const v=stealTarget(st,me,t);addLife(st,p,t);
       if(v>=0){const it=removeItem(st,st.players[v],x=>cat(x.t)==='flirt',[]);if(it){p.life.push(it);log(st,{i:me,j:v,m:`joue ${c.ic} ${c.n} et pique le flirt de @ !`});finish(st);return null}}
     }else if(c.c==='metier'){
@@ -1411,6 +1530,8 @@ function act(st,a){
     if(c.tgt&&(a.target==null||a.target===me||!st.players[a.target]))return 'Choisis un joueur';
     p.hand.splice(h,1);st.mustPlay=false;
     if(t==='sp_sort'&&!sortOk(st.players[a.target]))return "Ce joueur n'a ni animal ni créature";
+    if(c.keep||t==='sp_sextape'){addLife(st,p,t,t==='sp_promo'?{job:jobItem(p).id}:null);log(st,{i:me,m:`pose ${c.ic} ${c.n}`});finish(st);return null}
+    if(t==='sp_kidnap'&&!st.players[a.target].life.some(x=>cat(x.t)==='enfant')){p.hand.splice(h,0,t);return "Ce joueur n'a pas d'enfant"}
     if(c.money){addLife(st,p,t);log(st,{i:me,m:t==='sp_heritage'?'reçoit 💎 un héritage (vaut 3 salaires)':`gagne ${c.ic} au ${c.n} (vaut ${c.v} salaires)`});finish(st);return null}
     st.used.push(t);log(st,{i:me,m:`joue ${c.ic} ${c.n}`});
     switch(t){
@@ -1428,6 +1549,25 @@ function act(st,a){
       case 'sp_potion':p.shield=true;break;
       case 'sp_sort':{const it=removeItem(st,st.players[a.target],x=>cat(x.t)==='animal'||cat(x.t)==='creature',[]);if(it){p.life.push(it);log(st,{i:me,j:a.target,m:`vole ${CARDS[it.t].ic} ${CARDS[it.t].n} à @`})}break}
       case 'sp_genie':st.replay=true;break;
+      case 'sp_kidnap':{const it=removeItem(st,st.players[a.target],x=>cat(x.t)==='enfant',[]);if(it){p.life.push(it);log(st,{i:me,j:a.target,m:`kidnappe ${CARDS[it.t].n}, l'enfant de @`})}break}
+      case 'sp_exhum':st.pending={type:'opts',what:'exhum',title:'⛏️ Quelle carte exhumer ?',opts:exhumList(st).map(o=>({l:CARDS[o.t].n,card:o.t,k:o.k}))};return null;
+      case 'sp_echang':st.pending={type:'opts',what:'echang',title:'🔀 Échanger ta main avec…',hands:st.players.map((q,i)=>i===me?null:q.hand.slice()),opts:[{l:'Garder ma main',i:-1}].concat(st.players.map((_,i)=>i).filter(i=>i!==me).map(i=>({l:'@'+i,i})))};return null;
+      case 'sp_partouze':st.players.forEach((q,i)=>{const n0=q.hand.length;for(let h2=q.hand.length-1;h2>=0;h2--)if(cat(q.hand[h2])==='flirt'){addLife(st,p,q.hand.splice(h2,1)[0],{prot:1})}if(i!==me)drawTo(st,i,n0)});log(st,{i:me,m:'organise une partouze : tous les flirts des mains sont posés devant lui'});break;
+      case 'sp_trafic':{const n=st.players.length;if(n>1){const take=st.players.map((q,i)=>{const nb=st.players[(i+1)%n];if(!nb.hand.length)return null;const k=Math.floor(Math.random()*nb.hand.length);return nb.hand.splice(k,1)[0]});take.forEach((x,i)=>{if(x)st.players[i].hand.push(x)})}log(st,{i:me,m:'lance un trafic : chacun prend une carte à son voisin'});break}
+      case 'sp_chasse':{const pool=[];st.players.forEach((q,i)=>q.life.forEach(x=>{if(cat(x.t)==='animal')pool.push({i,id:x.id,t:x.t})}));pool.push(null);shuffle(pool);let dead=0;
+        for(const o of pool){if(!o)break;removeItem(st,st.players[o.i],x=>x.id===o.id,st.removed);dead++;log(st,{i:o.i,m:`perd ${CARDS[o.t].ic} ${CARDS[o.t].n} à la chasse`})}
+        if(!dead)log(st,{i:me,m:'ouvre la chasse… aucun animal touché !'});break}
+      case 'sp_extcap':{const pot=[];const n0=st.players.map(q=>q.hand.length);const tot=st.players.map(q=>{let v=0;for(let h2=q.hand.length-1;h2>=0;h2--)if(cat(q.hand[h2])==='salaire'){const x=q.hand.splice(h2,1)[0];v+=CARDS[x].v;pot.push(x)}return v});
+        const mx=Math.max(...tot),win=tot.filter(v=>v===mx).length===1&&mx>0?tot.indexOf(mx):-1;
+        if(win>=0){pot.forEach(x=>addLife(st,st.players[win],x));log(st,{i:win,m:`remporte l'extorsion capitaliste (${pot.length} salaire${pot.length>1?'s':''})`})}else{st.discard.push(...pot);log(st,{m:"Extorsion capitaliste : égalité, l'argent part à la défausse"})}
+        st.players.forEach((q,i)=>drawTo(st,i,n0[i]));break}
+      case 'sp_extcom':{const pot=[];st.players.forEach(q=>{for(let k=q.life.length-1;k>=0;k--){const x=q.life[k];if(cat(x.t)==='salaire'&&!x.spent){q.life.splice(k,1);pot.push(x)}}});shuffle(pot);const n=st.players.length;pot.forEach((x,k)=>st.players[(me+k)%n].life.push(x));log(st,{i:me,m:`redistribue ${pot.length} salaire${pot.length>1?'s':''} (extorsion communiste)`});break}
+      case 'sp_roulette':{const n=st.players.length;const pool=shuffle(p.hand.concat(['sp_roulette']));p.hand=[];st.used.splice(st.used.lastIndexOf('sp_roulette'),1);let k=0,victim=-1;
+        for(let g=0;g<60&&pool.length;g++){const i=(me+1+k)%n;k++;const x=pool.splice(Math.floor(Math.random()*pool.length),1)[0];if(x==='sp_roulette'){victim=i;break}st.discard.push(x)}
+        st.discard.push(...pool);st.used.push('sp_roulette');const V=st.players[victim];
+        if(victim!==me&&V&&V.hand.length){let bk=0,bv=-99;V.hand.forEach((x,j)=>{const v=cardWorth(st,me,x);if(v>bv){bv=v;bk=j}});const g=V.hand.splice(bk,1)[0];p.hand.push(g);V.minus=(V.minus||0)+1;trimHand(st,V);log(st,{i:victim,j:me,m:`tire la roulette russe : donne une carte à @ et joue désormais avec une carte de moins`})}
+        else if(V){V.minus=(V.minus||0)+1;log(st,{i:victim,m:'tire sa propre roulette russe : une carte de moins jusqu\'à la fin'})}
+        drawTo(st,me,handSize(p));break}
       case 'sp_finmonde':st.players.forEach(q=>{st.discard.push(...q.hand);q.hand=[];while(q.hand.length<handSize(q)&&st.deck.length)q.hand.push(st.deck.pop())});break;
     }
     finish(st);return null;
@@ -1444,6 +1584,7 @@ function act(st,a){
   }
   if(a.type==='discard'){
     if(st.mustPlay)return 'Tu dois jouer la carte prise dans la défausse';
+    if(t==='sp_sextape'&&p.hand.some(x=>x!=='sp_sextape'))return 'La sextape reste dans ta main';
     p.hand.splice(h,1);st.discard.push(t);st.lastDiscarder=me;
     log(st,{i:me,m:`défausse ${c.ic} ${c.n}`});finish(st);return null;
   }
@@ -1474,6 +1615,16 @@ function resolve(st,a){
     const t=p.hand.splice(k,1)[0];st.casino={owner:me,card:t,second:null};st.pending=null;
     log(st,{i:me,m:'ouvre 🎰 un casino avec une mise cachée'});finish(st);return null;
   }
+  if(pd.type==='opts'){
+    const o=pd.opts[a.pick];if(!o)return 'Choix invalide';st.pending=null;
+    if(pd.what==='bourreau'){const q=st.players[o.i];const it=removeItem(st,q,x=>x.id===o.id,st.removed);if(it)log(st,{i:me,j:o.i,m:`supprime ${CARDS[it.t].n} de @ (bourreau)`})}
+    if(pd.what==='exhum'){const k=st.removed.indexOf(o.card);if(k>=0){st.removed.splice(k,1);addLife(st,p,o.card);log(st,{i:me,m:`exhume ${CARDS[o.card].n} et le pose`})}}
+    if(pd.what==='echang'&&o.i>=0){const q=st.players[o.i];const A=p.hand,B=q.hand;p.hand=B;q.hand=A;const na=A.length,nb=B.length;
+      while(p.hand.length>na)st.players[o.i].hand.push(p.hand.pop());while(q.hand.length>nb)p.hand.push(q.hand.pop());log(st,{i:me,j:o.i,m:'échange sa main avec @'})}
+    if(pd.what==='echang'&&o.i<0)log(st,{i:me,m:'garde sa main'});
+    if(pd.what==='otage'){otage(st,pd.ti,me,o.i);const q=st.players[pd.ti];const e=(q.active||[]).find(x=>x.t==='m_otage');if(e){delete e.once;e.n=q.otageSk;if(!e.n)e.once=1}}
+    finish(st);return null;
+  }
   if(pd.type==='vengeance'){
     const k=a.malus;if(k==null||!p.received[k])return 'Choisis un malus';
     const t=p.received[k];
@@ -1490,7 +1641,7 @@ function endTurn(st){
   trimHand(st,p);
   if(p.active)p.active=p.active.filter(e=>!e.once||e.fresh);
   st.players.forEach(q=>(q.active||[]).forEach(e=>{if(e.once)e.fresh=0}));
-  while(p.hand.length<handSize(p)&&st.deck.length)p.hand.push(st.deck.pop());
+  if(p.hemo&&p.hand.length)trimHand(st,p);else{p.hemo=0;drawTo(st,st.turn,handSize(p))}
   if(!st.deck.length){st.status='ended';log(st,{m:'La pioche est vide : fin de la partie !'});return}
   if(st.replay){st.replay=false;return}
   const n=st.players.length;let i=st.turn;
@@ -1501,6 +1652,7 @@ function endTurn(st){
   }
   st.turn=i;
   const nq=st.players[i];if(nq.active)nq.active=nq.active.filter(e=>!e.done);
+  if(nq.hemo){if(nq.hand.length){st.phase='play';log(st,{i,m:'saigne : joue sans piocher'})}else{nq.hemo=0;drawTo(st,i,handSize(nq))}}
 }
 function forceSkip(st){
   const p=st.players[st.turn];
@@ -1543,6 +1695,10 @@ function botValue(st,me,a){
     return v;
   }
   if(a.type==='special'){
+    if(t==='sp_sextape')return 4;if(['sp_capote','sp_polyg','sp_zoo','sp_promo'].includes(t))return t==='sp_zoo'?1+p.life.filter(x=>cat(x.t)==='animal').length*1.5:t==='sp_promo'?2.5:1.2;
+    if(t==='sp_kidnap')return 3.5;if(t==='sp_exhum')return 3;if(t==='sp_partouze')return 2.5;if(t==='sp_sado')return 1.5;if(t==='sp_extcom'){let mine=p.life.filter(x=>cat(x.t)==='salaire'&&!x.spent).length,all=0;st.players.forEach(q=>all+=q.life.filter(x=>cat(x.t)==='salaire'&&!x.spent).length);return all/n-mine+0.5}
+    if(t==='sp_extcap')return p.hand.filter(x=>cat(x)==='salaire').length>=2?2.5:0.2;if(t==='sp_chasse'){let mine=p.life.filter(x=>cat(x.t)==='animal').length,all=0;st.players.forEach(q=>all+=q.life.filter(x=>cat(x.t)==='animal').length);return (all-2*mine)*0.8}
+    if(t==='sp_roulette')return 1.2;if(t==='sp_trafic'||t==='sp_echang')return 0.5;
     const base={sp_loto:3.2,sp_soiree:2.6,sp_ravit:2.6,sp_potion:1.4,sp_sort:3,sp_genie:3.2,sp_finmonde:0.3,sp_anniv:3+0.5*(n-1),sp_arc:3,sp_chance:2.5,sp_etoile:2,sp_heritage:2.5,sp_troc:0.6,sp_tsunami:0.4,sp_vengeance:2.5,sp_casino:1.2};
     if(t==='sp_piston')return p.hand.some(x=>cat(x)==='metier'&&x!=='j_gprof'&&!jobT(p))?3.5:-0.5;
     return base[t]||0;
@@ -1556,10 +1712,10 @@ function botCandidates(st){
     if(st.mustPlay&&h!==p.hand.length-1)return;
     const c=cat(t);
     if(c==='malus'){if(CARDS[t].global){if(playable(st,me,t))A.push({type:'malus',card:h})}else for(let i=0;i<n;i++)if(i!==me&&malusOk(st,i,t))A.push({type:'malus',card:h,target:i})}
-    else if(c==='special'){if(!specialOk(st,me,t)){if(CARDS[t].tgt){for(let i=0;i<n;i++)if(i!==me&&(t!=='sp_sort'||sortOk(st.players[i])))A.push({type:'special',card:h,target:i})}else A.push({type:'special',card:h})}}
+    else if(c==='special'){if(!specialOk(st,me,t)){if(CARDS[t].tgt){for(let i=0;i<n;i++)if(i!==me&&(t!=='sp_sort'||sortOk(st.players[i]))&&(t!=='sp_kidnap'||st.players[i].life.some(x=>cat(x.t)==='enfant')))A.push({type:'special',card:h,target:i})}else A.push({type:'special',card:h})}}
     else{if(!canOwn(st,me,t))A.push({type:'own',card:h});if(c==='salaire'&&st.casino&&st.casino.owner!==me&&st.casino.second==null)A.push({type:'bet',card:h})}
   });
-  if(st.extra)A.push({type:'endTurn'});
+  if(st.extra||!p.hand.length)A.push({type:'endTurn'});
   return A;
 }
 function cardWorth(st,me,t){
@@ -1576,6 +1732,10 @@ function botAction(st){
   const pd=st.pending;
   if(pd){
     if(pd.type==='peek')return {type:'resolve'};
+    if(pd.type==='opts'){let k=0;if(pd.what==='echang'){let bv=0;k=0;pd.opts.forEach((o,j)=>{if(o.i<0)return;const v=st.players[o.i].hand.reduce((a,t)=>a+cardWorth(st,me,t),0)-p.hand.reduce((a,t)=>a+cardWorth(st,me,t),0);if(v>bv){bv=v;k=j}})}
+      else if(pd.what==='otage'){let bv=-1;pd.opts.forEach((o,j)=>{const v=st.players[o.i].hand.filter(x=>cat(x)==='salaire').reduce((a,x)=>a+CARDS[x].v,0);if(v>bv){bv=v;k=j}})}
+      else if(pd.what==='bourreau'){const L=lead();const j=pd.opts.findIndex(o=>o.i===L);if(j>=0)k=j}
+      return {type:'resolve',pick:k}}
     if(pd.type==='troc')return {type:'resolve',target:lead()};
     if(pd.type==='casinoBet'){let k=-1,bv=9;p.hand.forEach((t,i)=>{if(cat(t)==='salaire'&&CARDS[t].v<bv){bv=CARDS[t].v;k=i}});return {type:'resolve',pick:k}}
     if(pd.type==='vengeance'){for(let k=0;k<p.received.length;k++){const L=lead();if(malusOk(st,L,p.received[k]))return {type:'resolve',malus:k,target:L};for(let i=0;i<n;i++)if(i!==me&&malusOk(st,i,p.received[k]))return {type:'resolve',malus:k,target:i}}}
@@ -1584,19 +1744,20 @@ function botAction(st){
   }
   if(st.phase==='draw'){
     const top=st.discard[st.discard.length-1];
-    if(top&&st.lastDiscarder!==me&&!(p.lvl===0&&Math.random()<0.6)){const s=JSON.parse(JSON.stringify(st));s.discard.pop();if(playable(s,me,top)&&cardWorth(s,me,top)>=(p.lvl===2?1.6:2.5))return {type:'draw',from:'discard'}}
+    if(top&&!p.amput&&st.lastDiscarder!==me&&!(p.lvl===0&&Math.random()<0.6)){const s=JSON.parse(JSON.stringify(st));s.discard.pop();if(playable(s,me,top)&&cardWorth(s,me,top)>=(p.lvl===2?1.6:2.5))return {type:'draw',from:'discard'}}
     return {type:'draw',from:'deck'};
   }
+  if(!p.hand.length)return {type:'endTurn'};
   const lvl=p.lvl==null?1:p.lvl;
   const A=botCandidates(st);let best=null,bv=-99;
-  if(lvl<2&&A.length&&Math.random()<(lvl===0?0.35:0.12)&&!st.mustPlay){const k=Math.floor(Math.random()*p.hand.length);return {type:'discard',card:k}}
+  if(lvl<2&&A.length&&Math.random()<(lvl===0?0.35:0.12)&&!st.mustPlay){const ok=p.hand.map((t,i)=>i).filter(i=>p.hand[i]!=='sp_sextape');if(ok.length)return {type:'discard',card:ok[Math.floor(Math.random()*ok.length)]}}
   const base=n>1?st.players.map((_,k)=>score(st,k)):[];
   A.forEach(a=>{let v=botValue(st,me,a)+Math.random()*(lvl===0?3:lvl===2?0.1:1.2);
     if(lvl===2){try{const c=JSON.parse(JSON.stringify(st));if(!act(c,a)){const my=score(c,me)-base[me];let opp=0;for(let k=0;k<n;k++)if(k!==me){const d=score(c,k)-base[k];opp=Math.min(opp,d)}v+=1.0*my-0.9*opp;if(c.status==='ended'&&c.winner===me)v+=50}}catch(e){}}
     if(v>bv){bv=v;best=a}});
   if(best&&(bv>0.5||st.mustPlay||st.extra))return best;
   // défausse la carte la moins utile
-  let k=0,wv=99;p.hand.forEach((t,i)=>{let v=cardWorth(st,me,t);if(lvl===2){const nx=(me+1)%n;try{const o=cardWorth(st,nx,t);if(o>2.5&&cat(t)!=='malus')v+=0.6*o}catch(e){}}if(v<wv){wv=v;k=i}});
+  let k=0,wv=99;p.hand.forEach((t,i)=>{let v=cardWorth(st,me,t);if((t==='sp_sextape'&&p.hand.length>1))v=999;if(lvl===2){const nx=(me+1)%n;try{const o=cardWorth(st,nx,t);if(o>2.5&&cat(t)!=='malus')v+=0.6*o}catch(e){}}if(v<wv){wv=v;k=i}});
   if(st.mustPlay&&best)return best;
   return {type:'discard',card:k};
 }
@@ -1788,6 +1949,7 @@ const SUNFACE='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ff
 const OFFLOGO='<svg class="offlogo" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="34" width="268" height="108" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/><path d="M262 132 H30 V46 H270 V124" fill="none" stroke="#c2187f" stroke-width="7" stroke-linejoin="miter"/><path d="M258 120 H282 L270 136 Z" fill="#c2187f"/><g fill="#141414" transform="translate(7 0)"><rect x="50" y="58" width="20" height="62"/><rect x="50" y="100" width="44" height="20"/><rect x="102" y="58" width="20" height="62"/><rect x="130" y="58" width="20" height="62"/><rect x="130" y="58" width="48" height="19"/><rect x="130" y="84" width="42" height="18"/><rect x="186" y="58" width="20" height="62"/><rect x="186" y="58" width="50" height="19"/><rect x="186" y="80" width="44" height="18"/><rect x="186" y="100" width="50" height="20"/></g><text x="138" y="38" text-anchor="middle" transform="rotate(-9 138 38)" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="44" fill="#f7e21b" stroke="#2a2a2a" stroke-width="2" paint-order="stroke" letter-spacing="1">smile</text></svg>';
 const LOGO='<div class="logobox offbox">'+OFFLOGO+'</div>';
 const OFFBG={"etude": "#ffffff", "etude2": "#ffffff", "s1": "#a69c96", "s2": "#f0e0da", "s3": "#ffffff", "s4": "#ffffff", "j_garag": "#ffffff", "j_police": "#cebfb5", "j_journa": "#ffffff", "j_jardin": "#ffffff", "j_ecriv": "#ffffff", "j_medium": "#ffffff", "j_pizza": "#ffffff", "j_achats": "#ffffff", "j_barman": "#fffffc", "j_pilote": "#ffffff", "j_bandit": "#ffffff", "j_serveur": "#ffffff", "j_milit": "#ffffff", "j_strip": "#ffffff", "j_gourou": "#ffffff", "j_plomb": "#ffffff", "j_pmaths": "#ffffff", "j_pfr": "#ffffff", "j_phist": "#fff7f3", "j_pang": "#ffffff", "j_gprof": "#ffffff", "j_ventes": "#ffffff", "j_avocat": "#ffffff", "j_archi": "#ffffff", "j_design": "#ffffff", "j_pharma": "#ffffff", "j_cherch": "#ffffff", "j_chir": "#ffffff", "j_medecin": "#ffffff", "j_astro": "#ffffff", "f_plage": "#e94d56", "f_parc": "#e94e57", "f_resto": "#e94e57", "f_internet": "#e94f58", "f_bar": "#e9515a", "mariage": "#90be5b", "adultere": "#000000", "f_zoo": "#f24a53", "f_camping": "#f04a53", "f_hotel": "#ed4b54", "f_boite": "#e84e57", "f_theatre": "#e94e57", "e_0": "#c3e3f7", "e_1": "#f3c9df", "m_divorce": "#ffffff", "m_impot": "#ffffff", "m_licen": "#ffffff", "m_maladie": "#ffffff", "m_accident": "#ffffff", "m_redoubl": "#ffffff", "m_burnout": "#ffffff", "m_attentat": "#ffffff", "m_prison": "#ffffff", "d_legion": "#ffffff", "d_gp": "#ffffff", "h_petite": "#ffffff", "h_moyenne": "#ffffff", "h_grande": "#ffffff", "v_caire": "#ffffff", "v_londres": "#ffffff", "v_ny": "#ffffff", "v_rio": "#ffffff", "v_sydney": "#ffffff", "a_poussin": "#ffffff", "a_lapin": "#ffffff", "a_chat": "#ffffff", "a_chien": "#ffffff", "sp_troc": "#ffffff", "sp_etoile": "#ffffff", "sp_casino": "#ffffff", "sp_chance": "#ffffff", "sp_anniv": "#d1c3bc", "sp_tsunami": "#0aabf0", "sp_arc": "#00a7f0", "sp_heritage": "#728287", "a_licorne": "#ffffff", "e_3": "#c3e3f7", "e_5": "#c3e3f7", "e_7": "#c3e3f7", "e_9": "#c3e3f7", "e_2": "#f3c9df", "e_4": "#f3c9df", "e_6": "#f3c9df", "e_8": "#f3c9df"};
+Object.keys(CARDS).forEach(t=>{if(CARDS[t].pack==='trash')OFFBG[t]='#fff'});
 const FAM={etude:'etude',metier:'metier',salaire:'salaire',flirt:'flirt',mariage:'mariage',adultere:'adultere',enfant:'enfant',animal:'animal',creature:'creature',achat:'achat',voyage:'voyage',maison:'maison',distinction:'dist',special:'special',malus:'malus'};
 const HEAD={etude:'Études',salaire:'Salaire',flirt:'Flirt',mariage:'Mariage',adultere:'Adultère',enfant:'Enfant',animal:'Animal',creature:'Créature',achat:'Achat',voyage:'Voyage',maison:'Maison',malus:null,special:null,distinction:null,metier:null};
 const JOBCOL=['#2e7d32','#c62828','#6a1b9a','#ef6c00','#1565c0','#00838f','#ad1457','#4e342e','#f9a825','#283593'];
@@ -2009,7 +2171,7 @@ function columns(p){
     if(c==='etude')cols[0].push(x);else if(c==='metier'||x.t==='d_gp')cols[1].push(x);else if(c==='salaire'||CARDS[x.t].money)cols[2].push(x);
     else if(c==='flirt')cols[3].push(x);else if(c==='mariage'||c==='adultere'||c==='enfant')cols[4].push(x);else if(c==='animal'||c==='creature')cols[5].push(x);
     else if(c==='maison'||c==='voyage'||c==='achat')cols[6].push(x);else cols[7].push(x)});
-  cols[4].sort((a,b)=>(a.t==='mariage'?0:a.t==='adultere'?1:2)-(b.t==='mariage'?0:b.t==='adultere'?1:2));
+  const mo=x=>cat(x.t)==='mariage'?0:x.t==='adultere'?1:2;cols[4].sort((a,b)=>mo(a)-mo(b));
   return cols.filter(c=>c.length);
 }
 function tableau(p,size,newIds){
@@ -2191,14 +2353,15 @@ const PRIVACY=`<h3>🔒 Confidentialité</h3>
 <ul class="small plist"><li>Aucune publicité, aucun traceur, aucune revente de données.</li><li>Pas d'accès à tes contacts, photos, position ou micro.</li><li>Les notifications servent seulement à te prévenir que c'est ton tour.</li></ul>
 <p class="small"><b>Conservation et suppression</b> : les parties en ligne restent stockées jusqu'à leur suppression, qui peut intervenir à tout moment. Désinstaller l'application efface toutes les données de ton téléphone.</p>`;
 function aboutHTML(){return `<div class="modal" data-act="closeOv"><div class="box"><h3>🎬 Version de démonstration</h3><p class="small">Cette application est un projet de fan, présenté à l'équipe Smile Life.</p><ul class="shop-list"><li>🎮 Les 200 cartes et toutes les règles du jeu de base</li><li>🌍 Parties en ligne entre amis, chacun sur son téléphone</li><li>🤖 Parties contre l'ordinateur (plusieurs adversaires)</li><li>🎓 Tutoriel guidé pour les débutants</li><li>✨ Animations, sons et musiques originales</li><li>💎 Smile Life+ : appli séparée avec 3 packs d'extension, 58 cartes (achat depuis l'accueil)</li></ul><button class="sec" data-act="closeOv" style="width:100%;margin-top:12px">Fermer</button></div></div>`}
-let packsSel=(()=>{if(!EXT_BUILD)return [];try{const v=JSON.parse(localStorage.getItem('sl_packs'));if(Array.isArray(v))return v.filter(k=>PACKS[k])}catch(e){}return Object.keys(PACKS)})();
-function packsToggle(){if(!EXT_BUILD)return '';return `<div class="packsel"><div class="lbl2" style="margin-top:12px">✨ Extensions</div>${Object.keys(PACKS).map(k=>{const P=PACKS[k],on=packsSel.includes(k);const n=Object.keys(EXTC).filter(t=>EXTC[t].pack===k).reduce((a,t)=>a+(EXTDECK[t]||1),0);return `<button class="pack${on?' on':''}" data-act="togPack" data-k="${k}"><span class="pk-ic">${P.ic}</span><span class="pk-t"><b>${esc(P.n)}</b><small>${esc(P.d)} · ${n} cartes</small></span><span class="pk-ck">${on?'✓':''}</span></button>`}).join('')}<button class="linkbtn" data-act="extInfo" style="margin-top:6px">📘 Voir toutes les cartes des extensions</button></div>`}
+let packsSel=(()=>{if(!EXT_BUILD)return [];try{const v=JSON.parse(localStorage.getItem('sl_packs'));if(Array.isArray(v))return v.filter(k=>PACKS[k])}catch(e){}return Object.keys(PACKS).filter(k=>!PACKS[k].adult)})();
+function packsToggle(){if(!EXT_BUILD)return '';return `<div class="packsel"><div class="lbl2" style="margin-top:12px">✨ Extensions</div>${Object.keys(PACKS).map(k=>{const P=PACKS[k],on=packsSel.includes(k);const n=Object.keys(EXTC).filter(t=>EXTC[t].pack===k).reduce((a,t)=>a+(EXTDECK[t]||1),0);return `<button class="pack${on?' on':''}" data-act="togPack" data-k="${k}"><span class="pk-ic">${P.ic}</span><span class="pk-t"><b>${esc(P.n)}${P.adult?' <span class="age16">16+</span>':''}</b><small>${esc(P.d)} · ${n} cartes</small></span><span class="pk-ck">${on?'✓':''}</span></button>`}).join('')}<button class="linkbtn" data-act="extInfo" style="margin-top:6px">📘 Voir toutes les cartes des extensions</button></div>`}
 function extDesc(t){const c=CARDS[t];if(c.c==='metier')return `Métier · études ${c.req} · salaires jusqu'à ${c.cap}${c.fonct?' · fonctionnaire':''} — ${c.pw||''}`;
   if(c.c==='achat')return `Acquisition · coûte ${c.cost} en salaires · ${c.s} smile${c.s>1?'s':''}${c.d?' — '+c.d:''}`;
   if(c.c==='creature')return `Créature fantastique · ${c.s} smile${c.s>1?'s':''} · se pose librement (comme un animal)`;
   if(c.c==='animal')return `Animal · ${c.s} smile`;if(c.c==='enfant')return 'Enfant · 2 smiles · comme les autres enfants';
   if(c.c==='voyage')return `Voyage · coûte ${c.cost} · 1 smile`;if(c.c==='maison')return `Maison · coûte ${c.cost} (moitié prix si marié·e) · ${c.s} smiles`;
   if(c.c==='flirt')return 'Flirt · 1 smile · se pique comme les autres lieux';
+  if(c.c==='salaire')return `Salaire ${c.v} · ${c.d||''}`;if(c.c==='mariage')return `Mariage · ${c.s} smiles — ${c.d||''}`;if(c.c==='flirt')return `Flirt · 1 smile${c.d?' — '+c.d:''}`;if(c.c==='voyage')return `Voyage · coûte ${c.cost} · ${c.s} smile${c.s>1?'s':''}${c.d?' — '+c.d:''}`;
   if(c.c==='distinction')return `Distinction · ${c.s} smiles — ${c.d}`;if(c.c==='malus')return `Malus — ${c.d}`;return `Carte spéciale — ${c.d}`}
 let botLvl=(()=>{const v=+LS.get('sl_lvl');return v===0||v===2?v:1})();
 const ICO_HUMAN='<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.8 20.5c.6-4.2 4-6.6 8.2-6.6s7.6 2.4 8.2 6.6c.1.5-.3.9-.8.9H4.6c-.5 0-.9-.4-.8-.9z" fill="currentColor"/></svg>';
@@ -2318,7 +2481,7 @@ function renderGame(){saveLocal();
   const deckOk=myTurn&&G.phase==='draw'&&!busy&&!G.pending;
   const btns=`${myTurn&&G.phase==='draw'&&!busy&&jobT(cur)?`<button class="gbtn" data-act="resign">👋 Démissionner</button>`:''}
       ${myTurn&&G.phase==='draw'&&!busy&&married(cur)?'<button class="gbtn" data-act="vdivorce">💔 Divorcer</button>':''}
-      ${myTurn&&G.extra&&!G.pending&&G.phase==='play'?'<button class="acc" data-act="endTurn">✔ Terminer mon tour</button>':''}
+      ${myTurn&&(G.extra||!G.players[G.turn].hand.length)&&!G.pending&&G.phase==='play'?'<button class="acc" data-act="endTurn">✔ Terminer mon tour</button>':''}
       ${mode==='online'&&G.host===me&&!myTurn&&!cur.bot&&G.status==='playing'?`<button class="gbtn" data-act="force">⏭ ${esc(pname(G.turn))} est absent</button>`:''}`;
 {
   h+=`<div class="zone-felt"><div class="felt" data-drop="felt">
@@ -2330,7 +2493,7 @@ function renderGame(){saveLocal();
     <div class="btns">
       ${myTurn&&G.phase==='draw'&&!busy&&jobT(cur)?`<button class="gbtn" data-act="resign">👋 Démissionner</button>`:''}
       ${myTurn&&G.phase==='draw'&&!busy&&married(cur)?'<button class="gbtn" data-act="vdivorce">💔 Divorcer</button>':''}
-      ${myTurn&&G.extra&&!G.pending&&G.phase==='play'?'<button class="acc" data-act="endTurn">✔ Terminer mon tour</button>':''}
+      ${myTurn&&(G.extra||!G.players[G.turn].hand.length)&&!G.pending&&G.phase==='play'?'<button class="acc" data-act="endTurn">✔ Terminer mon tour</button>':''}
       ${mode==='online'&&G.host===me&&!myTurn&&!cur.bot&&G.status==='playing'?`<button class="gbtn" data-act="force">⏭ ${esc(pname(G.turn))} est absent</button>`:''}
     </div>
     ${G.casino?`<div class="casino" data-drop="casino">🎰 Casino de <b>${esc(pname(G.casino.owner))}</b> — mise cachée${G.casino.owner!==mi?' · dépose un salaire ici':''}</div>`:''}</div>`}
@@ -2452,6 +2615,9 @@ function renderPending(){
   if(pd.type==='chance'){title='🍀 Garde une carte (les autres vont à la défausse)';body=`<div class="choices">${pd.cards.map((t,k)=>ch(t,k)).join('')}</div>`}
   if(pd.type==='troc'){title='🔄 Avec qui échanger une carte au hasard ?';body=`<div class="choices">${G.players.map((q,i)=>i===mi?'':`<button class="acc" data-act="res" data-target="${i}">${esc(pname(i))}</button>`).join('')}</div>`}
   if(pd.type==='casinoBet'){title='🎰 Choisis le salaire à miser (caché)';body=`<div class="choices">${p.hand.map((t,k)=>cat(t)==='salaire'?ch(t,k):'').join('')}</div>`}
+  if(pd.type==='opts'){title=esc(pd.title||'Choisis');const nm=l=>esc(l.replace(/@(\d+)/g,(_,i)=>pname(+i)));
+    if(pd.hands)body=pd.hands.map((hd,i)=>hd?`<div style="margin-top:8px"><b>${esc(pname(i))}</b><div class="choices" style="justify-content:flex-start">${hd.map(t=>face(t,{size:'t'})).join('')}</div></div>`:'').join('');
+    body+=`<div class="choices" style="margin-top:12px">${pd.opts.map((o,k)=>o.card?ch(o.card,k):`<button class="${o.i<0?'sec':'acc'}" data-act="res" data-pick="${k}">${nm(o.l)}</button>`).join('')}</div>`}
   if(pd.type==='vengeance'){title='😈 Quel malus renvoyer, et à qui ?';
     body=`<div class="choices">${p.received.map((t,k)=>G.players.map((q,i)=>i!==mi&&malusOk(G,i,t)?`<button class="acc" data-act="res" data-malus="${k}" data-target="${i}">${CARDS[t].ic} ${esc(CARDS[t].n)} → ${esc(pname(i))}</button>`:'').join('')).join('')}</div>`}
   $sheet.innerHTML=`<div class="modal"><div class="box"><h3>${title}</h3>${body}</div></div>`;

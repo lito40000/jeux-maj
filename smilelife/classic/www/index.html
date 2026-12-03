@@ -1105,6 +1105,7 @@ body:not(.table)::before,body:not(.table)::after{pointer-events:none}
 .cd.big .price.pz .pv{font-size:min(13px,12cqw)!important}
 .cd.m.f-metier .art.oart{top:12px!important;height:26px!important;width:26px!important}
 .cd.f-metier .art.oart.vsvg{border-radius:50%!important;box-shadow:0 0 0 2px #fff,0 1px 3px rgba(0,0,0,.3)!important}
+.cd .hd,.cd .jt{white-space:nowrap!important;overflow:hidden!important}
 
 </style>
 </head>
@@ -2248,7 +2249,7 @@ function face0(t,o){
     inner+=`<div class="jt">${esc(c.n)}</div><span class="ring">${t==='j_gprof'?'P':c.req}</span>${bills(c.cap)}${c.gp?'<span class="star">⭐</span>':''}${c.interim||c.fonct?`<span class="tag">${c.interim?'INTÉRIMAIRE':'FONCTIONNAIRE'}</span>`:''}`;
     if(c.fonct)cls+=' fonct';}
   else if(c.c==='special'){style=`--sc:${SPCOL[t]||'#6b4fd0'}`;inner+=`<div class="hd">${esc(c.n)}</div>`}
-  else if(c.c==='malus'||c.c==='distinction'){inner+=`<div class="hd">${esc(c.n)}</div>`}
+  else if(c.c==='malus'||c.c==='distinction'){inner+=`<div class="hd">${esc(t==='m_impot'?'Impôt':c.n)}</div>`}
   else inner+=`<div class="hd">${HEAD[c.c]||''}</div>`;
 
   if(c.c==='voyage'||c.c==='maison'||c.c==='achat'||c.money){const n=c.cost||c.v;inner+=`<span class="price pz"><b>${c.c==='maison'?'Apport':c.money?'Vaut':'Prix'}</b><span class="pv">${n}<i class="bill"></i></span></span>`}
@@ -2972,10 +2973,13 @@ document.addEventListener('focusout',e=>{if(e.target.tagName==='INPUT')setTimeou
   d.addEventListener('click',fin);
 })();
 render();
-(function fitTitles(){let q=0;const fit=()=>{q=0;document.querySelectorAll('.cd .nm').forEach(el=>{if(el.dataset.fit===el.textContent)return;el.style.fontSize='';el.style.letterSpacing='';let f=parseFloat(getComputedStyle(el).fontSize),g=0;
-  while((el.scrollWidth>el.clientWidth||el.scrollHeight>el.clientHeight+2)&&f>4&&g++<14){f*=0.92;el.style.fontSize=f+'px';el.style.letterSpacing='0'}el.dataset.fit=el.textContent})};
+(function fitTitles(){let q=0;
+  const fit1=el=>{const k=el.textContent+'|'+el.clientWidth;if(el.dataset.fit===k)return;el.style.removeProperty('font-size');el.style.removeProperty('letter-spacing');
+    if(!el.clientWidth)return;let f=parseFloat(getComputedStyle(el).fontSize),g=0;const multi=el.classList.contains('nm');
+    while((el.scrollWidth>el.clientWidth+.5||(multi&&el.scrollHeight>el.clientHeight+2))&&f>3.5&&g++<30){f*=0.94;el.style.setProperty('font-size',f+'px','important');el.style.setProperty('letter-spacing','0','important')}el.dataset.fit=k};
+  const fit=()=>{q=0;document.querySelectorAll('.cd .hd,.cd .jt,.cd .nm').forEach(fit1)};
   new MutationObserver(()=>{if(!q){q=1;requestAnimationFrame(fit)}}).observe(document.body,{childList:true,subtree:true});fit();
-  const reset=()=>{document.querySelectorAll('[data-fit]').forEach(e=>delete e.dataset.fit);fit()};try{document.fonts.ready.then(reset);document.fonts.addEventListener('loadingdone',reset)}catch(e){}setTimeout(reset,800);setTimeout(reset,2500);addEventListener('resize',reset)})();
+  const reset=()=>{document.querySelectorAll('[data-fit]').forEach(e=>delete e.dataset.fit);fit()};try{document.fonts.ready.then(reset);document.fonts.addEventListener('loadingdone',reset)}catch(e){}setTimeout(reset,600);setTimeout(reset,2000);setTimeout(reset,5000);addEventListener('resize',reset)})();
 (function initOnline(){
   const OFF="Le mode en ligne n'est pas disponible (pas de connexion internet, ou Firebase pas configuré). Tu peux quand même jouer sur ce téléphone.";
   const cfg=window.FIREBASE_CONFIG;

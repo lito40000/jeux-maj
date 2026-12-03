@@ -41,7 +41,7 @@ details summary{cursor:pointer;font-weight:800}
 
 /* ---------- smileys ---------- */
 .smiles{position:absolute;left:4px;top:4px;display:flex;gap:1px;z-index:3}
-.smiles svg{width:12px;height:12px;display:block}
+.smiles svg{width:13px;height:13px;display:block}
 /* ---------- cartes ---------- */
 .cd{position:relative;width:74px;height:106px;border-radius:8px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.22);overflow:hidden;color:#23285e;flex:none;user-select:none;-webkit-user-select:none;border:1px solid #d5dbe8}
 .cd .hd{position:absolute;left:6px;right:6px;top:19px;height:11px;border-radius:2px;background:var(--hc,#23285e);color:#fff;font-size:7px;font-weight:900;letter-spacing:1.2px;text-align:center;line-height:11px;white-space:nowrap;overflow:hidden;text-transform:uppercase}
@@ -1010,14 +1010,14 @@ body:not(.table)::before,body:not(.table)::after{pointer-events:none}
 .age16{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#d6246e;color:#fff;font-size:10px;font-weight:900;line-height:16px;vertical-align:middle}
 .pack.pk-trash,.shv-pack.pk-trash{border-color:#d6246e}
 
-/* v32 : cartes photo officielles + smileys + billets vectoriels */
-.cd.ph{background:transparent!important;border:0!important;padding:0;border-radius:9%/6.2%;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.28),0 3px 8px rgba(0,0,0,.18)}
-.cd.ph::before,.cd.ph::after{display:none!important}
-.cd.ph img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
-.bill,.cd .price .bill,.cd.big .bill{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2026%22%3E%3Cpath%20d%3D%22M3%209l5-6h31l-5%206z%22%20fill%3D%22%232f7d2a%22/%3E%3Cpath%20d%3D%22M34%209l5-6v14l-5%206z%22%20fill%3D%22%23246a20%22/%3E%3Cg%20fill%3D%22%233d9a33%22%20stroke%3D%22%231f5e1b%22%20stroke-width%3D%22.6%22%3E%3Crect%20x%3D%221%22%20y%3D%2217%22%20width%3D%2233%22%20height%3D%227%22%20rx%3D%22.6%22/%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%2233%22%20height%3D%227%22%20rx%3D%22.6%22/%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%2233%22%20height%3D%227%22%20rx%3D%22.6%22/%3E%3C/g%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%2233%22%20height%3D%227%22%20rx%3D%22.6%22%20fill%3D%22%235cbf4a%22%20stroke%3D%22%231f5e1b%22%20stroke-width%3D%22.7%22/%3E%3Cellipse%20cx%3D%2217.5%22%20cy%3D%2212.5%22%20rx%3D%224%22%20ry%3D%222.3%22%20fill%3D%22%232f8a2a%22/%3E%3Cpath%20d%3D%22M15%209h4.5v15H15z%22%20fill%3D%22%23f39a1e%22/%3E%3Cpath%20d%3D%22M15%209l5-6h4.5l-5%206z%22%20fill%3D%22%23d98114%22/%3E%3C/svg%3E") center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:20px;height:13px}
+/* v32 : smileys officiels, billets vectoriels sans cadre, cœur des flirts centré */
+.bill,.cd .price .bill,.cd.big .bill{background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2026%22%3E%3Cpath%20d%3D%22M3%209l5-6h31l-5%206z%22%20fill%3D%22%232f7d2a%22/%3E%3Cpath%20d%3D%22M34%209l5-6v14l-5%206z%22%20fill%3D%22%23246a20%22/%3E%3Cg%20fill%3D%22%233d9a33%22%20stroke%3D%22%231f5e1b%22%20stroke-width%3D%22.6%22%3E%3Crect%20x%3D%221%22%20y%3D%2217%22%20width%3D%2233%22%20height%3D%227%22%20rx%3D%22.6%22/%3E%3Crect%20x%3D%221%22%20y%3D%2213%22%20width%3D%2233%22%20height%3D%227%22%20rx%3D%22.6%22/%3E%3C/g%3E%3Crect%20x%3D%221%22%20y%3D%229%22%20width%3D%2233%22%20height%3D%227.5%22%20rx%3D%22.6%22%20fill%3D%22%235cbf4a%22%20stroke%3D%22%231f5e1b%22%20stroke-width%3D%22.7%22/%3E%3Cellipse%20cx%3D%2217.5%22%20cy%3D%2212.7%22%20rx%3D%224%22%20ry%3D%222.2%22%20fill%3D%22%232f8a2a%22/%3E%3Cpath%20d%3D%22M15%209h4.5v15H15z%22%20fill%3D%22%23f39a1e%22/%3E%3Cpath%20d%3D%22M15%209l5-6h4.5l-5%206z%22%20fill%3D%22%23d98114%22/%3E%3C/svg%3E") center/contain no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;width:19px;height:13px}
 .bill::after,.bill::before{display:none!important}
-.cd .price .bill{width:13px;height:9px}
-.cd .bills{background:none!important;border:0!important;box-shadow:none!important}
+.cd .price .bill{width:14px;height:10px}
+.cd .bills,.cd .bills.row{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;gap:1px}
+.cd.f-flirt .art.oart{background:transparent!important;box-shadow:none!important}
+.cd.f-flirt .art.oart .oimg{object-fit:contain;object-position:50% 50%}
+.smiles svg,.ctr svg{overflow:visible}
 
 </style>
 </head>
@@ -1098,10 +1098,10 @@ const CARDS={
   m_prison:{n:'Prison',c:'malus',ic:'🚔',d:'Un bandit perd son métier et passe 3 tours'},
   m_attentat:{n:'Attentat',c:'malus',ic:'💥',d:'Tous les enfants en jeu disparaissent (sauf si un militaire est là)'},
 };
-const FLIRTS=[['internet','sur Internet','💻'],['bar','au bar','🍸'],['boite','en boîte','🪩'],['plage','à la manif','📣'],['resto','au resto','🍝'],
+const FLIRTS=[['internet','sur Internet','💻'],['bar','au bar','🍸'],['boite','en boîte','🪩'],['plage','à la plage','🏖️'],['resto','au resto','🍝'],
   ['parc','au parc','🌳'],['theatre','au théâtre','🎭'],['zoo','au zoo','🦒'],['hotel',"à l'hôtel",'🛎️'],['camping','au camping','⛺']];
 FLIRTS.forEach(([k,l,ic])=>CARDS['f_'+k]={n:'Flirt '+l,c:'flirt',s:1,ic,loc:k,kid:(k==='hotel'||k==='camping')?1:0,d:(k==='hotel'||k==='camping')?'Permet un enfant avant le mariage':''});
-['Mario','Diana','Luke','Leïa','Luigi','Zelda','Rocky','Hermione','Lara'].forEach((n,i)=>CARDS['e_'+i]={n,c:'enfant',s:2,ic:'👶'});
+['Martin','Alice','Léa','Hugo','Jade','Louis','Emma','Jules','Rose','Léo'].forEach((n,i)=>CARDS['e_'+i]={n,c:'enfant',s:2,ic:'👶'});
 const DECK=(()=>{const d={etude:22,etude2:3,s1:10,s2:10,s3:10,s4:10,mariage:7,adultere:3,h_petite:2,h_moyenne:2,h_grande:1,d_legion:1,d_gp:2,
   m_accident:5,m_burnout:5,m_divorce:5,m_impot:5,m_licen:5,m_maladie:5,m_redoubl:5,m_prison:1,m_attentat:1};
   for(const k in CARDS){const c=CARDS[k];if(c.c==='metier'||c.c==='enfant'||c.c==='animal'||c.c==='voyage'||c.c==='special')d[k]=1;if(c.c==='flirt')d[k]=2}
@@ -1953,12 +1953,11 @@ let view='home',mode=null,code=null,G=null,seats=[],openGames=[],myGames=[],busy
   localPlayers=null,botTimer=null,revealed=-1,loadingNote='',shortGame=false;
 let unsubGame=null,unsubSeats=null,unsubOpen=null,unsubMine=null;
 let drag=null,deferRender=false,snap=null,muted=LS.get('sl_mute')==='1';
-const FACE='<svg viewBox="0 0 24 24"><path d="M14.2 3.6l1.6-2.4.3 2.3 2.2-1.3-.6 2.3 2.4-.2-1.5 1.8 2.1.9-2.3.8" fill="#3a3a3a"/><circle cx="11.5" cy="12.6" r="9.2" fill="#fff" stroke="#3a3a3a" stroke-width="1.9"/><path d="M6.6 10.4q1.6-2 3.2 0M13.3 10.4q1.6-2 3.2 0" fill="none" stroke="#3a3a3a" stroke-width="1.7" stroke-linecap="round"/><path d="M6.1 13.1h10.8q-.6 5.6-5.4 5.6t-5.4-5.6z" fill="#3a3a3a"/><path d="M7.2 14h8.6q-.2 1.3-.6 1.8H7.8q-.4-.5-.6-1.8z" fill="#fff"/></svg>';
+const FACE='<svg viewBox="0 0 24 24"><circle cx="12" cy="13.6" r="8.1" fill="#fff" stroke="#1d1d1d" stroke-width="2"/><path d="M4.3 11.2 4.6 6.2 7.4 7.2 8.2 2.6 10.9 5.4 13.4 1.6 14.7 5.6 18.9 3.6 17.4 7.6C14.6 6.3 11 6.5 8.4 8.2 6.7 9.3 5.4 10.4 4.3 11.2Z" fill="#1d1d1d"/><path d="M7.6 12.7q1.6-2.5 3.2 0M13.2 12.7q1.6-2.5 3.2 0" fill="none" stroke="#1d1d1d" stroke-width="1.8" stroke-linecap="round"/><path d="M6.8 14.7h10.4q-.4 5.3-5.2 5.3t-5.2-5.3z" fill="#1d1d1d"/><path d="M7.7 15.5h8.6q-.1 1.2-.5 1.8H8.2q-.4-.6-.5-1.8z" fill="#fff"/></svg>';
 const SUNFACE='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#ffd23f" stroke="#0c4f90" stroke-width="3"/><circle cx="14" cy="16" r="2.6" fill="#0c4f90"/><circle cx="26" cy="16" r="2.6" fill="#0c4f90"/><path d="M11 22 Q20 33 29 22 Z" fill="#0c4f90"/></svg>';
 const OFFLOGO='<svg class="offlogo" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="34" width="268" height="108" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/><path d="M262 132 H30 V46 H270 V124" fill="none" stroke="#c2187f" stroke-width="7" stroke-linejoin="miter"/><path d="M258 120 H282 L270 136 Z" fill="#c2187f"/><g fill="#141414" transform="translate(7 0)"><rect x="50" y="58" width="20" height="62"/><rect x="50" y="100" width="44" height="20"/><rect x="102" y="58" width="20" height="62"/><rect x="130" y="58" width="20" height="62"/><rect x="130" y="58" width="48" height="19"/><rect x="130" y="84" width="42" height="18"/><rect x="186" y="58" width="20" height="62"/><rect x="186" y="58" width="50" height="19"/><rect x="186" y="80" width="44" height="18"/><rect x="186" y="100" width="50" height="20"/></g><text x="138" y="38" text-anchor="middle" transform="rotate(-9 138 38)" font-family="Fredoka,Nunito,sans-serif" font-weight="600" font-size="44" fill="#f7e21b" stroke="#2a2a2a" stroke-width="2" paint-order="stroke" letter-spacing="1">smile</text></svg>';
 const LOGO='<div class="logobox offbox">'+OFFLOGO+'</div>';
-const OFFBG={};
-const CARDIMG=new Set(["h_petite","h_moyenne","sp_chance","a_chat", "a_chien", "a_lapin", "a_licorne", "a_poussin", "adultere", "d_gp", "d_legion", "e_0", "e_1", "e_2", "e_3", "e_4", "e_5", "e_6", "e_7", "e_8", "etude", "etude2", "f_bar", "f_boite", "f_camping", "f_hotel", "f_internet", "f_parc", "f_plage", "f_resto", "f_theatre", "f_zoo", "h_grande", "j_achats", "j_archi", "j_astro", "j_avocat", "j_bandit", "j_barman", "j_cherch", "j_chir", "j_design", "j_ecriv", "j_garag", "j_gourou", "j_gprof", "j_jardin", "j_journa", "j_medecin", "j_medium", "j_milit", "j_pang", "j_pfr", "j_pharma", "j_phist", "j_pilote", "j_pizza", "j_plomb", "j_pmaths", "j_police", "j_serveur", "j_strip", "j_ventes", "m_accident", "m_attentat", "m_burnout", "m_divorce", "m_impot", "m_licen", "m_maladie", "m_prison", "m_redoubl", "mariage", "s1", "s2", "s3", "s4", "sp_anniv", "sp_arc", "sp_casino", "sp_etoile", "sp_heritage", "sp_piston", "sp_troc", "sp_tsunami", "sp_vengeance", "v_caire", "v_londres", "v_ny", "v_rio", "v_sydney"]);
+const OFFBG={"etude": "#ffffff", "etude2": "#ffffff", "s1": "#a69c96", "s2": "#f0e0da", "s3": "#ffffff", "s4": "#ffffff", "j_garag": "#ffffff", "j_police": "#cebfb5", "j_journa": "#ffffff", "j_jardin": "#ffffff", "j_ecriv": "#ffffff", "j_medium": "#ffffff", "j_pizza": "#ffffff", "j_achats": "#ffffff", "j_barman": "#fffffc", "j_pilote": "#ffffff", "j_bandit": "#ffffff", "j_serveur": "#ffffff", "j_milit": "#ffffff", "j_strip": "#ffffff", "j_gourou": "#ffffff", "j_plomb": "#ffffff", "j_pmaths": "#ffffff", "j_pfr": "#ffffff", "j_phist": "#fff7f3", "j_pang": "#ffffff", "j_gprof": "#ffffff", "j_ventes": "#ffffff", "j_avocat": "#ffffff", "j_archi": "#ffffff", "j_design": "#ffffff", "j_pharma": "#ffffff", "j_cherch": "#ffffff", "j_chir": "#ffffff", "j_medecin": "#ffffff", "j_astro": "#ffffff", "f_plage": "#e94d56", "f_parc": "#e94e57", "f_resto": "#e94e57", "f_internet": "#e94f58", "f_bar": "#e9515a", "mariage": "#90be5b", "adultere": "#000000", "f_zoo": "#f24a53", "f_camping": "#f04a53", "f_hotel": "#ed4b54", "f_boite": "#e84e57", "f_theatre": "#e94e57", "e_0": "#c3e3f7", "e_1": "#f3c9df", "m_divorce": "#ffffff", "m_impot": "#ffffff", "m_licen": "#ffffff", "m_maladie": "#ffffff", "m_accident": "#ffffff", "m_redoubl": "#ffffff", "m_burnout": "#ffffff", "m_attentat": "#ffffff", "m_prison": "#ffffff", "d_legion": "#ffffff", "d_gp": "#ffffff", "h_petite": "#ffffff", "h_moyenne": "#ffffff", "h_grande": "#ffffff", "v_caire": "#ffffff", "v_londres": "#ffffff", "v_ny": "#ffffff", "v_rio": "#ffffff", "v_sydney": "#ffffff", "a_poussin": "#ffffff", "a_lapin": "#ffffff", "a_chat": "#ffffff", "a_chien": "#ffffff", "sp_troc": "#ffffff", "sp_etoile": "#ffffff", "sp_casino": "#ffffff", "sp_chance": "#ffffff", "sp_anniv": "#d1c3bc", "sp_tsunami": "#0aabf0", "sp_arc": "#00a7f0", "sp_heritage": "#728287", "a_licorne": "#ffffff", "e_3": "#c3e3f7", "e_5": "#c3e3f7", "e_7": "#c3e3f7", "e_9": "#c3e3f7", "e_2": "#f3c9df", "e_4": "#f3c9df", "e_6": "#f3c9df", "e_8": "#f3c9df"};
 Object.keys(CARDS).forEach(t=>{if(CARDS[t].pack==='trash')OFFBG[t]='#fff'});
 const FAM={etude:'etude',metier:'metier',salaire:'salaire',flirt:'flirt',mariage:'mariage',adultere:'adultere',enfant:'enfant',animal:'animal',creature:'creature',achat:'achat',voyage:'voyage',maison:'maison',distinction:'dist',special:'special',malus:'malus'};
 const HEAD={etude:'Études',salaire:'Salaire',flirt:'Flirt',mariage:'Mariage',adultere:'Adultère',enfant:'Enfant',animal:'Animal',creature:'Créature',achat:'Achat',voyage:'Voyage',maison:'Maison',malus:null,special:null,distinction:null,metier:null};
@@ -2143,7 +2142,6 @@ function smileRow(n){if(!n)return '';let h='';for(let i=0;i<n;i++)h+=FACE;return
 function bills(n,row){let h='';for(let i=0;i<n;i++)h+='<i class="bill"></i>';return `<span class="bills${row?' row':''}">${h}</span>`}
 function face(t,o){
   o=o||{};const c=CARDS[t];if(!c)return '';
-  if(CARDIMG.has(t))return `<div class="cd ph ${o.size||''} ${o.cls||''}" style="${o.pos||''}" ${o.attrs||''}><img src="cards/${t}.webp" alt="${esc(c.n)}" draggable="false"></div>`;
   const f=FAM[c.c];const oa=OFFBG[t]?`<img class="oimg" src="art/${t}.webp" alt="" draggable="false">`:'';
   let style='',inner='',cls='f-'+f;
   if(c.c==='metier'){const k=Object.keys(CARDS).indexOf(t);style=`--jc:${JOBCOL[k%JOBCOL.length]}`;
@@ -2152,7 +2150,7 @@ function face(t,o){
   else if(c.c==='special'){style=`--sc:${SPCOL[t]||'#6b4fd0'}`;inner+=`<div class="hd">${esc(c.n)}</div>`}
   else if(c.c==='malus'||c.c==='distinction'){inner+=`<div class="hd">${esc(c.n)}</div>`}
   else inner+=`<div class="hd">${HEAD[c.c]||''}</div>`;
-  if(c.c==='salaire')inner+=bills(c.v,true);
+  if(c.c==='salaire'&&!OFFBG[t])inner+=bills(c.v,true);
   if(c.c==='voyage'||c.c==='maison'||c.c==='achat'||c.money){const n=c.cost||c.v;inner+=`<span class="price">${c.c==='maison'?'APPORT':c.money?'VAUT':'PRIX'} <i class="bill"></i>×${n}</span>`}
   if(c.c==='enfant'&&['Alice','Léa','Jade','Emma','Rose','Nina'].includes(c.n))cls+=' girl';
   let nm=c.c==='flirt'?c.n.replace('Flirt ',''):c.c==='metier'?(c.pw?c.pw:'Vous êtes '+c.n.toLowerCase()):c.c==='salaire'?'Niveau '+c.v:c.c==='etude'?(t==='etude2'?'Études doubles':'Supérieures'):(c.c==='malus'||c.c==='special'||c.c==='distinction')?(c.d||c.n):c.n;

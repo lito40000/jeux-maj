@@ -1,7 +1,7 @@
 {
- "web": 66,
- "apk": 1066,
- "apkName": "21.66",
+ "web": 67,
+ "apk": 1067,
+ "apkName": "21.67",
  "minApk": 0,
  "files": [
   "art/a_chat.webp",
@@ -106,10 +106,6 @@
   "art/m_vaudou.webp",
   "art/mariage.webp",
   "art/mforce.webp",
-  "art/s1.webp",
-  "art/s2.webp",
-  "art/s3.webp",
-  "art/s4.webp",
   "art/sp_anniv.webp",
   "art/sp_arc.webp",
   "art/sp_capote.webp",
@@ -144,10 +140,10 @@
   "webversion.txt"
  ],
  "apks": {
-  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=66",
-  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=66",
-  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=66",
-  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=66"
+  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=67",
+  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=67",
+  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=67",
+  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=67"
  },
- "notes": "Nouveautés : Retour à la 21.63 + cœurs des flirts centrés, smileys officiels, billets vectoriels sans cadre"
+ "notes": "Nouveautés : Illustrations lissées et plus vives, portraits centrés, salaires vectoriels sans cochon, billets vert vif, titres complets"
 }

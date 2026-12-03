@@ -1,7 +1,7 @@
 {
- "web": 64,
- "apk": 1064,
- "apkName": "21.64",
+ "web": 65,
+ "apk": 1065,
+ "apkName": "21.65",
  "minApk": 0,
  "files": [
   "art/as_1.webp",
@@ -145,10 +145,10 @@
   "webversion.txt"
  ],
  "apks": {
-  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=64",
-  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=64",
-  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=64",
-  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=64"
+  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=65",
+  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=65",
+  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=65",
+  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=65"
  },
- "notes": "Nouveautés : Cartes du jeu de base refaites depuis les photos officielles, smileys officiels, billets vectoriels"
+ "notes": "Nouveautés : Cartes rephotographiées, ombres atténuées, couleurs plus vives"
 }

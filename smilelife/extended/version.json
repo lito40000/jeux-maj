@@ -1,7 +1,7 @@
 {
- "web": 73,
- "apk": 1073,
- "apkName": "21.73",
+ "web": 74,
+ "apk": 1074,
+ "apkName": "21.74",
  "minApk": 0,
  "files": [
   "art/a_chat.webp",
@@ -140,10 +140,10 @@
   "webversion.txt"
  ],
  "apks": {
-  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=73",
-  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=73",
-  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=73",
-  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=73"
+  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=74",
+  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=74",
+  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=74",
+  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=74"
  },
- "notes": "Nouveautés : Chien, licorne et grande maison vectoriels, médaille entière, portraits sous la ligne, billets centrés, pastille Apport lisible, titres entiers partout"
+ "notes": "Nouveautés : Maladie, Stripteaser, Adultère redessinés en vectoriel, visage du journaliste corrigé"
 }

@@ -1,7 +1,7 @@
 {
- "web": 67,
- "apk": 1067,
- "apkName": "21.67",
+ "web": 72,
+ "apk": 1072,
+ "apkName": "21.72",
  "minApk": 0,
  "files": [
   "art/a_chat.webp",
@@ -140,10 +140,10 @@
   "webversion.txt"
  ],
  "apks": {
-  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=67",
-  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=67",
-  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=67",
-  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=67"
+  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=72",
+  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=72",
+  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=72",
+  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=72"
  },
- "notes": "Nouveautés : Illustrations lissées et plus vives, portraits centrés, salaires vectoriels sans cochon, billets vert vif, titres complets"
+ "notes": "Nouveautés : Cercles des cartes spéciales et malus affichés en entier"
 }

@@ -1,7 +1,7 @@
 {
- "web": 79,
- "apk": 1079,
- "apkName": "21.79",
+ "web": 80,
+ "apk": 1080,
+ "apkName": "21.80",
  "minApk": 0,
  "files": [
   "art/a_chat.webp",
@@ -140,10 +140,10 @@
   "webversion.txt"
  ],
  "apks": {
-  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=79",
-  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=79",
-  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=79",
-  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=79"
+  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=80",
+  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=80",
+  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=80",
+  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=80"
  },
- "notes": "Nouveautés : Smileys plus petits, illustrations et personnages agrandis"
+ "notes": "Nouveautés : Illustrations plus nettes (aplats de couleur), visages refaits, mariage vectoriel, pastille maison sans mot, jeu plus fluide"
 }

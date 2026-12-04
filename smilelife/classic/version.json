@@ -1,7 +1,7 @@
 {
- "web": 77,
- "apk": 1077,
- "apkName": "21.77",
+ "web": 78,
+ "apk": 1078,
+ "apkName": "21.78",
  "minApk": 0,
  "files": [
   "art/a_chat.webp",
@@ -140,10 +140,10 @@
   "webversion.txt"
  ],
  "apks": {
-  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=77",
-  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=77",
-  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=77",
-  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=77"
+  "fr.bellevie.app": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife.apk?v=78",
+  "fr.bellevie.app.ext": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions.apk?v=78",
+  "fr.bellevie.app.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Demo.apk?v=78",
+  "fr.bellevie.app.ext.demo": "https://lito40000.github.io/jeux-maj/smilelife/apk/SmileLife-Extensions-Demo.apk?v=78"
  },
- "notes": "Nouveautés : Billets des métiers centrés entre le portrait et la bulle du nom"
+ "notes": "Nouveautés : Maladie : smiley malade avec thermomètre"
 }
